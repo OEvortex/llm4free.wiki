@@ -443,26 +443,3 @@ if __name__ == "__main__":
     model_name = "mistralai/Mistral-7B-Instruct-v0.1" # name of the model you wish to use It supports ALL text generation models on deepinfra.com.
     chat(model_name)
 ```
-
-## Version History
-### v1.1.0
-🌟 Added LLMs as webscout.LLM  
-🔧 Resolved issue related to Prodia functionality
-
-### v1.0.9
-🌌 Added Prodia as an image generator in webscout.AI
-
-### v1.0.8
-🚀 Solved issues related to Gemini and Yep Chat functions within the Webscout package.  
-🌟 Gemini function now provides correct outputs without duplication.  
-🌟 Yep Chat function delivers accurate responses without repeating them multiple times.
-
-### v1.0.7
-🌟 Added Gemini as part of webscout.AI
-
-### v1.0.6
-🌟 Integrated yep.com as a search engine  
-🔧 Resolved error associated with the translation feature  
-🌟 Introduced Phind AI within webscout.AI  
-🌟 Included YepChat as part of webscout.AI  
-🌟 Integrated You.com as part of webscout.AI
