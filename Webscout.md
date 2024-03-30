@@ -1,16 +1,26 @@
-Search for words, documents, images, videos, news, maps and text translation using the DuckDuckGo.com, yep.com, phind.com and you.com
+#  webscout
+<p align="center">
+
+<a href="#"><img alt="Python version" src="https://img.shields.io/pypi/pyversions/webscout"/></a>
+<a href="https://pepy.tech/project/webscout"><img alt="Downloads" src="https://static.pepy.tech/badge/webscout"></a>
+
+Search for words, documents, images, videos, news, maps and text translation using the Google, DuckDuckGo.com, yep.com, phind.com, you.com, etc Also containes AI models
 Also containes AI models that you can use
-**⚠️ Warning: use AsyncWEBS in asynchronous code**
+
 
 ## Table of Contents
-- [Table of Contents](#table-of-contents)
-- [Install](#install)
-- [CLI version](#cli-version)
-- [CLI version of webscout.AI](#cli-version-of-webscoutai)
-- [CLI to use LLM](#cli-to-use-llm)
-- [Regions](#regions)
-- [WEBS and AsyncWEBS classes](#webs-and-asyncwebs-classes)
-- [Exceptions](#exceptions)
+- [webscout](#webscout)
+  - [Table of Contents](#table-of-contents)
+  - [Install](#install)
+  - [CLI version](#cli-version)
+  - [CLI version of webscout.AI](#cli-version-of-webscoutai)
+  - [CLI to use LLM](#cli-to-use-llm)
+  - [Regions](#regions)
+  - [DeepWEBS: Advanced Web Searches](#deepwebs-advanced-web-searches)
+    - [Activating DeepWEBS](#activating-deepwebs)
+    - [Usage Example](#usage-example)
+  - [WEBS and AsyncWEBS classes](#webs-and-asyncwebs-classes)
+  - [Exceptions](#exceptions)
   - [usage of webscout](#usage-of-webscout)
     - [1. `text()` - text search by DuckDuckGo.com and Yep.com](#1-text---text-search-by-duckduckgocom-and-yepcom)
     - [2. `answers()` - instant answers by DuckDuckGo.com and Yep.com](#2-answers---instant-answers-by-duckduckgocom-and-yepcom)
@@ -37,7 +47,6 @@ Also containes AI models that you can use
 ```python
 pip install -U webscout
 ```
-
 ## CLI version
 
 ```python3
@@ -155,6 +164,59 @@ ___
 [Go To TOP](#TOP)
 
 
+
+## DeepWEBS: Advanced Web Searches
+
+`DeepWEBS` is a standalone feature designed to perform advanced web searches with enhanced capabilities. It is particularly powerful in extracting relevant information directly from webpages and Search engine, focusing exclusively on text (web) searches. Unlike the `WEBS` , which provides a broader range of search functionalities, `DeepWEBS` is specifically tailored for in-depth web searches.
+
+### Activating DeepWEBS
+
+To utilize the `DeepWEBS` feature, you must first create an instance of the `DeepWEBS` . This is designed to be used independently of the `WEBS` , offering a focused approach to web searches.
+
+### Usage Example
+
+Here's a basic example of how to use the `DeepWEBS` :
+```python
+from webscout import DeepWEBS
+
+
+def perform_web_search(query):
+    D = DeepWEBS() 
+    item = D.DeepSearch(
+        queries=[query],  # Query to search
+        result_num=5,  # Number of search results
+        safe=True,  # Enable SafeSearch
+        types=["web"],  # Search type:  web
+        extract_webpage=True, # True for extracting webpages
+        overwrite_query_html=False,
+        overwrite_webpage_html=False,
+    )
+    results = D.queries_to_search_results(item)
+
+    return results
+
+def print_search_results(results):
+    """
+    Print the search results.
+    
+    Args:
+    - search_results (list): List of search results to print.
+    """
+    if results:
+        for index, result in enumerate(results, start=1):
+            print(f"Result {index}: {result}")
+    else:
+        print("No search results found.")
+
+def main():
+    query = input("Enter your search query: ")
+    results = perform_web_search(query)
+    print_search_results(results)
+
+if __name__ == "__main__":
+    main()
+
+```
 ## WEBS and AsyncWEBS classes
 
 The WEBS and AsyncWEBS classes are used to retrieve search results from DuckDuckGo.com and yep.com periodically.
@@ -165,14 +227,8 @@ Here is an example of initializing the WEBS class:
 ```python3
 from webscout import WEBS
 
-# Instantiating the WEBS class from webscout module
-WEBS_instance = WEBS()
-
-# Fetching text results for the query "python programming" with a maximum of 5 results
-results = [result for result in WEBS_instance.text("python programming", max_results=5)]
-
-# Displaying the obtained results
-print(results)
+R = WEBS().text("python programming", max_results=5)
+print(R)
 ```
 Here is an example of initializing the AsyncWEBS class:
 ```python3
