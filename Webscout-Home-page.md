@@ -42,7 +42,7 @@ Search for words, documents, images, videos, news, maps, and text translation us
 - **BlackBox**: Search/Chat with BlackBox AI.
 - **PERPLEXITY**: Search with PERPLEXITY.
 - **OpenGPT**: Chat with OPENGPT.
-- **Offline language models**: Chat with language models offline
+- **KOBOLDIA**: Chat with KOBOLDIA
 - **LLM (Special .LLM file from Webscout)**: Allows for text generation using various models.
 
 >  CLI Version
