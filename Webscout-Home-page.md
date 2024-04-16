@@ -5,6 +5,8 @@
 Search for words, documents, images, videos, news, maps, and text translation using Google, DuckDuckGo.com, yep.com, phind.com, you.com, etc. Webscout also contains AI models that you can use for free.
 
 ## Features
+> TTS
+- convert txt into speach
 > Transcriber
 - The transcriber function in webscout is a handy tool that transcribes YouTube videos
 >  DeepWEBS
