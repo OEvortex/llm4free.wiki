@@ -4,7 +4,7 @@
 <a href="#"><img alt="Python version" src="https://img.shields.io/pypi/pyversions/webscout"/></a>
 <a href="https://pepy.tech/project/webscout"><img alt="Downloads" src="https://static.pepy.tech/badge/webscout"></a>
 
-Search for words, documents, images, videos, news, maps and text translation using the Google, DuckDuckGo.com, yep.com, phind.com, you.com, etc Also containes AI models and now can transcribe yt videos
+Search for anything using the Google, DuckDuckGo.com, yep.com, phind.com, you.com, etc Also containes AI models, can transcribe yt videos, have TTS support and now has webai(terminal gpt and open interpeter) support
 
 
 ## Table of Contents
@@ -12,7 +12,6 @@ Search for words, documents, images, videos, news, maps and text translation usi
   - [Table of Contents](#table-of-contents)
   - [Install](#install)
   - [CLI version](#cli-version)
-  - [CLI version of webscout.AI](#cli-version-of-webscoutai)
   - [CLI to use LLM](#cli-to-use-llm)
   - [Regions](#regions)
   - [Transcriber](#transcriber)
@@ -45,8 +44,13 @@ Search for words, documents, images, videos, news, maps and text translation usi
     - [7. `PERPLEXITY` - Search With PERPLEXITY](#7-perplexity---search-with-perplexity)
     - [8. `OpenGPT` - chat With OPENGPT](#8-opengpt---chat-with-opengpt)
     - [9. `KOBOLDIA` -](#9-koboldia--)
+    - [10. `Sean` - chat With Sean](#10-sean---chat-with-sean)
+    - [11. `Reka` - chat with reka](#11-reka---chat-with-reka)
+    - [12. `Cohere` - chat with cohere](#12-cohere---chat-with-cohere)
   - [usage of special .LLM file from webscout (webscout.LLM)](#usage-of-special-llm-file-from-webscout-webscoutllm)
     - [`LLM`](#llm)
+    - [`LLM` with internet](#llm-with-internet)
+  - [`Webai` - terminal gpt and a open interpeter](#webai---terminal-gpt-and-a-open-interpeter)
 
 ## Install
 ```python
@@ -70,19 +74,6 @@ python -m webscout --help
 | python -m webscout version                | A command-line interface command that prints and returns the version of the program.            | 
 | python -m webscout videos -k Text         | CLI function to perform a videos search using DuckDuckGo API.                                   |  
 
-
-
-## CLI version of webscout.AI
-| Command | Description |
-|-----------------------------------------------|--------------------------------------------------------------------------------------------------------|
-| `python -m webscout.AI phindsearch --prompt "your search query"` | CLI function to perform a search query using Webscout.AI's Phindsearch feature. |
-| `python -m webscout.AI yepchat --message "your_message_here"` | CLI function to send a message using Webscout.AI's Yepchat feature. |
-| `python -m webscout.AI youchat --prompt "your_prompt_here"` | CLI function to generate a response based on a prompt using Webscout.AI's Youchat feature. |
-| `python -m webscout.AI gemini --message "tell me about gemma 7b"` | CLI function to get information about a specific topic using Webscout.AI's Gemini feature. |
-| `python -m webscout.AI prodia --prompt "car"` | CLI function to generate content related to a prompt using Webscout.AI's Prodia feature. |
-| `python -m webscout.AI blackboxai --prompt "Your prompt here"` | CLI function to perform a search using Webscout.AI's Blackbox search feature. |
-| `python -m webscout.AI perplexity --prompt "Your prompt here"` | CLI function to perform a search using Webscout.AI's PERPLEXITY feature. |
-| `python -m webscout.AI opengpt --prompt "Your prompt here"` | CLI function to perform a search using Webscout.AI's OPENGPT feature. |
 
 
 ## CLI to use LLM 
@@ -645,18 +636,183 @@ message = koboldai.get_message(response)
 print(message)
 
 ```
+### 10. `Sean` - chat With Sean
+```python
+from webscout.AI import Sean
 
+a = Sean(is_conversation=True, max_tokens=8000, timeout=30)
+# This example sends a simple greeting and prints the response
+prompt = "tell me about india"
+response_str = a.chat(prompt)
+print(response_str)
+```
+
+### 11. `Reka` - chat with reka
+```python
+from webscout.AI import REKA
+
+a = REKA(is_conversation=True, max_tokens=8000, timeout=30,api_key="")
+
+prompt = "tell me about india"
+response_str = a.chat(prompt)
+print(response_str)
+```
+
+### 12. `Cohere` - chat with cohere
+```python
+from webscout.AI import Cohere
+
+a = Cohere(is_conversation=True, max_tokens=8000, timeout=30,api_key="")
+
+prompt = "tell me about india"
+response_str = a.chat(prompt)
+print(response_str)
+```
 ## usage of special .LLM file from webscout (webscout.LLM)
 
 ### `LLM`
 ```python
 from webscout.LLM import LLM
 
-def chat(model_name, system_message="You are Jarvis"):# system prompt
-    AI = LLM(model_name, system_message)
-    AI.chat()
+# Read the system message from the file
+with open('system.txt', 'r') as file:
+    system_message = file.read()
+
+# Initialize the LLM class with the model name and system message
+llm = LLM(model="microsoft/WizardLM-2-8x22B", system_message=system_message)
+
+while True:
+    # Get the user input
+    user_input = input("User: ")
+
+    # Define the messages to be sent
+    messages = [
+        {"role": "user", "content": user_input}
+    ]
+
+    # Use the mistral_chat method to get the response
+    response = llm.chat(messages)
+
+    # Print the response
+    print("AI: ", response)
+```
+### `LLM` with internet
+```python
+from __future__ import annotations
+from typing import List, Optional
+
+from webscout import LLM
+from webscout import WEBS
+import warnings
+
+system_message: str = (
+    "As AI, you possess internet access and are capable of executing real-time web searches based on user inputs. "
+    "You shall utilize this capability to enrich conversations, offer informed insights, and augment your ability to "
+    "respond accurately and thoroughly. However, refrain from stating 'You have provided a list of strings,' ensuring "
+    "seamless interactions with users. Embrace a responsive demeanor, harnessing available online resources to address "
+    "queries, share pertinent content, and facilitate meaningful exchanges. By doing so, you create value through "
+    "connection and engagement, ultimately enhancing overall user satisfaction and experience. Additionally, "
+    "continue upholding the principles of respect, impartiality, and intellectual integrity throughout all interactions."
+)
+
+# Ignore the specific UserWarning
+warnings.filterwarnings("ignore", category=UserWarning, module="curl_cffi.aio", lineno=205)
+LLM = LLM(model="meta-llama/Meta-Llama-3-70B-Instruct", system_message=system_message)
+
+
+def chat(
+    user_input: str, webs: WEBS, max_results: int = 10
+) -> Optional[str]:
+    """
+    Chat function to perform a web search based on the user input and generate a response using the LLM model.
+
+    Parameters
+    ----------
+    user_input : str
+        The user input to be used for the web search
+    webs : WEBS
+        The web search instance to be used to perform the search
+    max_results : int, optional
+        The maximum number of search results to include in the response, by default 10
+
+    Returns
+    -------
+    Optional[str]
+        The response generated by the LLM model, or None if there is no response
+    """
+    # Perform a web search based on the user input
+    search_results: List[str] = []
+    for r in webs.text(
+        user_input, region="wt-wt", safesearch="off", timelimit="y", max_results=max_results
+    ):
+        search_results.append(str(r))  # Convert each result to a string
+
+    # Define the messages to be sent, including the user input, search results, and system message
+    messages = [
+        {"role": "user", "content": user_input + "\n" + "websearch results are:" + "\n".join(search_results)},
+    ]
+
+    # Use the chat method to get the response
+    response = LLM.chat(messages)
+
+    return response
+
 
 if __name__ == "__main__":
-    model_name = "mistralai/Mistral-7B-Instruct-v0.2" # name of the model you wish to use It supports ALL text generation models on deepinfra.com.
-    chat(model_name)
+    while True:
+        # Get the user input
+        user_input = input("User: ")
+
+        # Perform a web search based on the user input
+        with WEBS() as webs:
+            response = chat(user_input, webs)
+
+        # Print the response
+        if response:
+            print("AI:", response)
+        else:
+            print("No response")
+```
+## `Webai` - terminal gpt and a open interpeter
+
+```python
+from webscout.webai import Main
+
+def use_rawdog_with_webai(prompt):
+    """
+    Wrap the webscout default method in a try-except block to catch any unhandled
+    exceptions and print a helpful message.
+    """
+    try:
+        webai_bot = Main(
+            max_tokens=500, 
+            provider="cohere",
+            temperature=0.7,  
+            top_k=40,          
+            top_p=0.95,        
+            model="command-r-plus",  # Replace with your desired model
+            auth="0zoQbKs1AAgd8WrPBO9CTIGgVvm5ZMbDcCqJOVyl",     # Replace with your auth key/value (if needed)
+            timeout=30,
+            disable_conversation=True,
+            filepath=None,
+            update_file=True,
+            intro=None,
+            rawdog=True,
+            history_offset=10250,
+            awesome_prompt=None,
+            proxy_path=None,
+            quiet=True
+        )
+        webai_response = webai_bot.default(prompt) 
+    except Exception as e:
+        print("Unexpected error:", e)
+
+
+if __name__ == "__main__":
+    user_prompt = input("Enter your prompt: ")
+    use_rawdog_with_webai(user_prompt)
+
+```
+```shell
+python -m webscout.webai webai --provider "phind" --rawdog
 ```
